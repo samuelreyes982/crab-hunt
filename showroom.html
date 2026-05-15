@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>crab showroom</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #2a2a2a;
+      color: #d4d4d4;
+      font-family: -apple-system, system-ui, monospace;
+      padding: 32px;
+      min-height: 100vh;
+    }
+    h1 {
+      font-size: 14px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 760px;
+    }
+    .cell {
+      background: #1f1f1f;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .cell canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: #2a2a2a;
+      border-radius: 4px;
+    }
+    .label {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+    }
+    .desc {
+      font-size: 11px;
+      opacity: 0.5;
+      text-align: center;
+      max-width: 240px;
+      line-height: 1.4;
+    }
+    .name { font-weight: 700; color: #e08766; }
+  </style>
+</head>
+<body>
+  <h1>crab style candidates</h1>
+  <div class="grid" id="grid"></div>
+
+  <script src="sprites.js"></script>
+  <script>
+    const variants = [
+      { name: 'V1', sprite: CRAB_V1, desc: '18×13 baseline — body 14w, claws 2px out, 4 legs in 2 pairs' },
+      { name: 'V2', sprite: CRAB_V2, desc: '16×12 compact — claws 1px out' },
+      { name: 'V3', sprite: CRAB_V3, desc: 'V1 + taller (3-row) claws' },
+      { name: 'V4', sprite: CRAB_V4, desc: 'V1 in warmer pinker shade (#e88d6e)' },
+      { name: 'V5', sprite: CRAB_V5, desc: '20×13 — even longer claws (3px out)' },
+      { name: 'V6', sprite: CRAB_V6, desc: 'V1 with tighter eye spacing (eyes closer to center)' },
+      { name: 'V7', sprite: CRAB_V7, desc: 'V1 with 4 evenly-spaced legs (no pairing)' },
+      { name: 'V8', sprite: CRAB_V8, desc: 'V1 with 6 thin legs in 2 groups of 3' },
+    ];
+    const SCALE = 10;
+
+    const grid = document.getElementById('grid');
+    for (const v of variants) {
+      const w = v.sprite[0].length * SCALE;
+      const h = v.sprite.length * SCALE;
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.innerHTML = `<div class="label"><span class="name">${v.name}</span></div>`;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      for (let row = 0; row < v.sprite.length; row++) {
+        for (let col = 0; col < v.sprite[row].length; col++) {
+          const color = PALETTE[v.sprite[row][col]];
+          if (!color) continue;
+          ctx.fillStyle = color;
+          ctx.fillRect(col * SCALE, row * SCALE, SCALE, SCALE);
+        }
+      }
+      cell.appendChild(c);
+      const desc = document.createElement('div');
+      desc.className = 'desc';
+      desc.textContent = v.desc;
+      cell.appendChild(desc);
+      grid.appendChild(cell);
+    }
+  </script>
+</body>
+</html>
